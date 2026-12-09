@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Football Squares Pool</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 20px;
+    background: #f5f5f5;
+}
+
+h1 {
+    margin-bottom: 5px;
+}
+
+#controls {
+    margin: 20px;
+}
+
+button {
+    padding: 10px 15px;
+    margin: 5px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background: #0078d4;
+    color: white;
+}
+
+button:hover {
+    opacity: .9;
+}
+
+.board-container {
+    overflow-x: auto;
+    display: flex;
+    justify-content: center;
+}
+
+#board {
+    display: grid;
+    grid-template-columns: 60px repeat(10, 70px);
+    gap: 2px;
+}
+
+.corner,
+.header,
+.row-header,
+.square {
+    border: 1px solid #999;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.corner,
+.header,
+.row-header {
+    background: #1f2937;
+    color: white;
+    font-weight: bold;
+}
+
+.square {
+    background: white;
+    cursor: pointer;
+    font-size: 12px;
+    text-align: center;
+    padding: 2px;
+}
+
+.square:hover {
+    background: #e8f3ff;
+}
+
+.claimed {
+    background: #d4edda;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.6);
+}
+
+.modal-content {
+    background: white;
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+.team-labels {
+    margin-bottom: 15px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+@media(max-width:768px){
+    #board{
+        grid-template-columns: 40px repeat(10,50px);
+    }
+
+    .square,
+    .header,
+    .row-header {
+        min-height: 50px;
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+<body>
+
+<h1>Football Squares</h1>
+
+<div class="team-labels">
+    Away Team: <span id="awayTeam">AWAY</span>
+    &nbsp; vs &nbsp;
+    Home Team: <span id="homeTeam">HOME</span>
+</div>
+
+<div id="controls">
+    <button onclick="randomizeHeaders()">Randomize Numbers</button>
+    <button onclick="resetBoard()">Reset Board</button>
+</div>
+
+<div class="board-container">
+    <div id="board"></div>
+</div>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <h3>Claim Square</h3>
+
+        <p id="squareInfo"></p>
+
+        <input
+            type="text"
+            id="playerName"
+            placeholder="Enter your name"
+        >
+
+        <br><br>
+
+        <button onclick="claimSquare()">Claim Square</button>
+        <button onclick="closeModal()">Cancel</button>
+    </div>
+</div>
+
+<script>
+
+const PRICE = 20;
+const VENMO_USER = "YOUR_VENMO_USERNAME";
+
+let awayNumbers = [0,1,2,3,4,5,6,7,8,9];
+let homeNumbers = [0,1,2,3,4,5,6,7,8,9];
+
+let selectedSquare = null;
+
+const board = document.getElementById('board');
+
+function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+}
+
+function saveData() {
+    localStorage.setItem("footballSquares", JSON.stringify({
+        awayNumbers,
+        homeNumbers,
+        squares: [...document.querySelectorAll('.square')].map(s => ({
+            text: s.innerHTML,
+            claimed: s.classList.contains('claimed')
+        }))
+    }));
+}
+
+function loadData() {
+
+    const saved = localStorage.getItem("footballSquares");
+
+    if(!saved) return;
+
+    const data = JSON.parse(saved);
+
+    awayNumbers = data.awayNumbers;
+    homeNumbers = data.homeNumbers;
+
+    renderBoard();
+
+    const squares = document.querySelectorAll(".square");
+
+    data.squares.forEach((sq,index)=>{
+        if(sq.claimed){
+            squares[index].innerHTML = sq.text;
+            squares[index].classList.add("claimed");
+        }
+    });
+}
+
+function renderBoard() {
+
+    board.innerHTML = "";
+
+    const corner = document.createElement("div");
+    corner.className = "corner";
+    board.appendChild(corner);
+
+    awayNumbers.forEach(num=>{
+        const hd=document.createElement("div");
+        hd.className="header";
+        hd.textContent=num;
+        board.appendChild(hd);
+    });
+
+    for(let row=0; row<10; row++) {
+
+        const rowHeader=document.createElement("div");
+        rowHeader.className="row-header";
+        rowHeader.textContent=homeNumbers[row];
+        board.appendChild(rowHeader);
+
+        for(let col=0; col<10; col++) {
+
+            const square=document.createElement("div");
+            square.className="square";
+            square.dataset.row=row;
+            square.dataset.col=col;
+
+            square.addEventListener("click",()=>{
+
+                if(square.classList.contains("claimed"))
+                    return;
+
+                selectedSquare=square;
+
+                document.getElementById("squareInfo").innerHTML=
+                    `Home ${homeNumbers[row]} / Away ${awayNumbers[col]}`;
+
+                document.getElementById("modal").style.display="block";
+            });
+
+            board.appendChild(square);
+        }
+    }
+}
+
+function closeModal(){
+    document.getElementById("modal").style.display="none";
+}
+
+function claimSquare(){
+
+    const name =
+        document.getElementById("playerName").value.trim();
+
+    if(!name){
+        alert("Enter your name");
+        return;
+    }
+
+    selectedSquare.classList.add("claimed");
+
+    selectedSquare.innerHTML =
+        `<strong>${name}</strong>`;
+
+    saveData();
+
+    const note = encodeURIComponent(
+        `Football Square - ${name}`
+    );
+
+    window.open(
+        `https://venmo.com/${VENMO_USER}?txn=pay&amount=${PRICE}&note=${note}`,
+        "_blank"
+    );
+
+    document.getElementById("playerName").value="";
+    closeModal();
+}
+
+function randomizeHeaders(){
+
+    if(!confirm("Randomize board numbers?"))
+        return;
+
+    shuffle(awayNumbers);
+    shuffle(homeNumbers);
+
+    renderBoard();
+    saveData();
+}
+
+function resetBoard(){
+
+    const code =
+        prompt("Enter admin code to reset board");
+
+    if(code !== "admin123"){
+        alert("Incorrect code");
+        return;
+    }
+
+    localStorage.removeItem("footballSquares");
+    location.reload();
+}
+
+renderBoard();
+loadData();
+
+</script>
+
+</body>
+</html>
