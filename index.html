@@ -1,74 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>TJ 8U Black Football Squares</title>
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TJ 8U Black | Wild Card Sunday Football Squares</title>
 <style>
-:root {
-  --black: #101820;
-  --gold: #ffbd08;
-  --cream: #f5f3ef;
-  --gray: #dedbd5;
+:root{--ink:#101820;--gold:#ffbd08;--cream:#f5f3ef;--line:#dedbd5;--muted:#68717a}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:14px}.topbar{background:#101820;border-bottom:4px solid var(--gold);color:white}.topinner{max-width:900px;margin:auto;padding:13px 16px;display:flex;align-items:center;gap:12px}.monogram{width:48px;height:44px;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-weight:900;font-size:26px;border:2px solid var(--gold);border-radius:5px}.eyebrow{color:var(--gold);font-weight:800;font-size:10px;letter-spacing:1.4px}.topinner h1{font:700 clamp(19px,3.5vw,27px) Georgia,serif;margin:2px 0}.topinner p{font-size:11px;color:#cdd0d2;margin:0}.shell{max-width:760px;margin:16px auto 50px;padding:0 14px}.hero{background:#101820;border:3px solid var(--gold);box-shadow:0 5px 12px #0003;border-radius:5px;color:#fff;text-align:center;padding:14px 12px 10px}.badge{display:inline-block;background:var(--gold);color:#111;font-size:10px;font-weight:900;border-radius:20px;padding:4px 13px;letter-spacing:.5px}.jackpot{color:var(--gold);font-weight:900;font-size:clamp(35px,7vw,49px);line-height:1.1;margin:5px 0 0}.jackpot-label{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:2px}.hero-note{font-size:11px;color:#e5e5e5;margin:8px auto 13px}.prizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.prize{border:1px solid #bd920c;border-radius:4px;padding:11px 4px;background:#171d23}.prize strong{display:block;font-size:clamp(17px,3vw,25px);color:var(--gold)}.prize small{display:block;color:#ddd;font-size:10px}.prize.final{background:var(--gold);color:#111}.prize.final strong,.prize.final small{color:#111}.hero-cta{margin-top:12px;background:var(--gold);color:#111;font-weight:800;border-radius:4px;padding:10px}.card{background:white;border:1px solid #ddd8d0;border-radius:5px;box-shadow:0 2px 6px #0000000d;margin-top:14px;padding:15px}.status-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.status-top strong{font-size:16px}.open{color:#188b37;font-weight:800;font-size:11px}.subtext{color:var(--muted);font-size:11px;margin:5px 0 9px}.progress{height:10px;border:1px solid #dedbd5;border-radius:3px;background:#f0efeb;overflow:hidden}.progress span{display:block;background:var(--gold);height:100%;width:0}.section-head{display:flex;justify-content:space-between;align-items:start;gap:10px}.section-head h2,.games h2{font-family:Georgia,serif;margin:0 0 4px;font-size:19px}.section-head p,.games p{font-size:11px;color:var(--muted);margin:0 0 12px}.admin-tools{display:flex;flex-wrap:wrap;gap:5px;justify-content:end}button{font:700 11px Arial,sans-serif;border:1px solid #cda007;background:var(--gold);color:#101820;padding:8px 10px;border-radius:4px;cursor:pointer}button.secondary{background:white;border-color:#b9b9b9}button:hover{filter:brightness(.95)}button:focus-visible,.sq:focus-visible{outline:3px solid #2779bb;outline-offset:1px}.board-scroll{overflow-x:auto;padding-bottom:3px}.board-wrap{min-width:520px;max-width:620px;margin:0 auto}.axis{text-align:center;font-weight:900;font-size:12px;margin:2px 0 5px}.board-layout{display:flex;align-items:center;gap:5px}.axis-y{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;font-weight:900}.grid{display:grid;grid-template-columns:22px repeat(10,minmax(0,1fr));gap:3px;flex:1}.cell{min-width:0;aspect-ratio:1/1;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere;text-align:center}.corner,.number{background:#101820;color:var(--gold);font-weight:900;aspect-ratio:auto;min-height:22px;border:0;border-radius:2px}.sq{background:white;cursor:pointer;padding:2px;font-size:10px;line-height:1.15}.sq:hover{background:#fff3c5}.sq.claimed{background:#ffe18a;font-weight:700;cursor:default}.games .game{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}.game strong{font-size:12px}.game span{font-size:10px;color:var(--muted)}.modal{display:none;position:fixed;inset:0;background:#000b;z-index:20;overflow-y:auto;padding:24px}.dialog{background:white;max-width:410px;margin:10vh auto;padding:24px;border-radius:7px;border-top:5px solid var(--gold)}.dialog h2{margin-top:0}.dialog label{display:block;font-weight:700;margin-bottom:5px}.dialog input{width:100%;font-size:16px;padding:12px;border:1px solid #bbb;border-radius:4px;margin-bottom:15px}.dialog-actions{display:flex;gap:8px;flex-wrap:wrap}.footnote{color:#5b6167;font-size:11px;line-height:1.5;margin:13px 2px}@media(max-width:600px){.shell{padding:0 8px}.card{padding:11px}.section-head{display:block}.admin-tools{justify-content:start;margin-bottom:10px}.prizes{gap:4px}.prize{padding:8px 2px}.prize strong{font-size:16px}.prize small{font-size:9px}.topinner{padding:10px}.board-wrap{min-width:520px}}
+ .sq.selected{background:#ffbd08;color:#101820;box-shadow:inset 0 0 0 2px #101820;font-weight:800}.checkout{position:sticky;bottom:0;z-index:5;background:#101820;color:white;border:2px solid var(--gold);border-radius:6px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 -3px 14px #0003}.checkout strong{color:var(--gold)}.checkout p{margin:3px 0;font-size:12px}.checkout button:disabled{opacity:.5;cursor:not-allowed}.checkout .secondary{background:transparent;color:white;border-color:#888}@media(max-width:480px){.checkout{align-items:stretch}.checkout-actions{display:flex;gap:5px}.checkout-actions button{flex:1}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topinner"><div class="monogram" aria-hidden="true">TJ</div><div><div class="eyebrow">TJ JAGUARS 8U BLACK · FUNDRAISER</div><h1>Wild Card Sunday 2027</h1><p>Football squares · $100 per square</p></div></div></header>
+<main class="shell">
+<section class="hero"><span class="badge">WILD CARD</span><div class="jackpot">$6,000</div><div class="jackpot-label">IN PRIZES</div><p class="hero-note">Four quarters · One board · Big game excitement</p><div class="prizes"><div class="prize"><small>1ST QUARTER</small><strong>$250</strong><small>Winner</small></div><div class="prize"><small>HALFTIME</small><strong>$500</strong><small>Winner</small></div><div class="prize"><small>3RD QUARTER</small><strong>$250</strong><small>Winner</small></div><div class="prize final"><small>FINAL</small><strong>$1,000</strong><small>Winner</small></div></div><div class="hero-cta">Pick your squares ↓</div></section>
+<section class="card"><div class="status-top"><strong>$100 <span style="font-size:12px;font-weight:normal">per square</span></strong><span class="open" id="status">OPEN</span></div><div class="subtext" id="sold">0 of 100 sold</div><div class="progress"><span id="progress"></span></div></section>
+<section class="card"><div class="section-head"><div><h2>The board</h2><p>Tap as many open squares as you want, then use Checkout below. Tap a selected square again to remove it. Numbers across the top are Away; down the side are Home.</p></div><div class="admin-tools"><span id="syncStatus" role="status">Connecting to shared board...</span></div></div><div class="board-scroll"><div class="board-wrap"><div class="axis">AWAY →</div><div class="board-layout"><div class="axis-y">HOME →</div><div class="grid" id="board"></div></div></div></div></section>
+<div class="checkout" aria-live="polite"><div><strong id="cartCount">0 squares selected</strong><p id="cartTotal">Total: $0</p></div><div class="checkout-actions"><button type="button" class="secondary" onclick="clearSelection()">Clear</button> <button type="button" id="checkoutButton" onclick="startCheckout()" disabled>Checkout</button></div></div>
+<section class="card games"><h2>Games</h2><p>Schedule shown as an example. Update with your actual game details.</p><div class="game"><div><strong>Wild Card Game 1</strong><br><span>Teams TBD</span></div><span>Sun, Jan 10, 2027</span></div><div class="game"><div><strong>Wild Card Game 2</strong><br><span>Teams TBD</span></div><span>Sun, Jan 10, 2027</span></div><div class="game"><div><strong>Wild Card Game 3</strong><br><span>Teams TBD</span></div><span>Sun, Jan 10, 2027</span></div></section>
+<p class="footnote"><strong>Important:</strong> Claims are shared across devices and refreshed every 5 seconds. Checkout reserves squares before opening Venmo; payment is not verified automatically. If someone does not pay, the organizer must remove their reservation in Supabase. Prize figures are copied from the reference design and should be checked before publishing: the four displayed payouts total $2,000, not $6,000. The reset code in page source is not secure.</p>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="claimTitle"><div class="dialog"><h2 id="claimTitle">Checkout your squares</h2><p id="squareInfo"></p><label for="playerName">Your name</label><input id="playerName" type="text" maxlength="60" placeholder="Enter your name"><div class="dialog-actions"><button type="button" onclick="claimSquare()">Confirm &amp; open Venmo</button><button type="button" class="secondary" onclick="closeModal()">Cancel</button></div></div></div>
+<script>
+// SET THESE TWO VALUES using Supabase > Project Settings > API Keys / Connect.
+const SUPABASE_URL = 'https://skhijztcgplkvdyzgckl.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_-HeQ3e3r6vCqNI0MSTL1XQ_iE8Xd3la';
+const PRICE=100,VENMO_USER='Duke-Laha';
+const awayNumbers=[0,1,2,3,4,5,6,7,8,9],homeNumbers=[0,1,2,3,4,5,6,7,8,9];
+const selected=new Set();
+const board=document.getElementById('board');
+const statusEl=document.getElementById('syncStatus');
+let loading=false, checkoutBusy=false;
+const configured=SUPABASE_URL.startsWith('https://')&&SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_');
+function api(path, options={}){
+  return fetch(SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/'+path,{
+    ...options,
+    headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json',...(options.headers||{})},
+    cache:'no-store'
+  }).then(async response=>{
+    if(!response.ok){let error=await response.json().catch(()=>({}));throw new Error(error.message||`Request failed (${response.status})`);}
+    return response.status===204?null:response.json();
+  });
 }
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: var(--cream);
-  color: var(--black);
-  font-family: Arial, sans-serif;
-}
-
-header {
-  background: var(--black);
-  color: white;
-  border-bottom: 4px solid var(--gold);
-  padding: 18px;
-  text-align: center;
-}
-
-header h1 {
-  font-family: Georgia, serif;
-  margin: 5px 0;
-  color: white;
-}
-
-header p {
-  color: var(--gold);
-  margin: 5px;
-  font-size: 12px;
-}
-
-.container {
-  max-width: 760px;
-  margin: auto;
-  padding: 15px;
-}
-
-.hero {
-  background: var(--black);
-  border: 3px solid var(--gold);
-  border-radius: 6px;
-  text-align: center;
-  color: white;
-  padding: 20px;
-  box-shadow: 0 4px 12px #0003;
-}
-
-.badge {
-  background: var(--gold);
-  color: black;
-  border-radius: 20px;
-  padding: 5px 15px;
-  font-weight: bold;
-  font-size: 11px;
-}
-
-.jackpot {
-  color: var(--gold);
+function updateCart(){const n=selected.size;document.getElementById('cartCount').textContent=`${n} square${n===1?'':'s'} selected`;document.getElementById('cartTotal').textContent=`Total: $${(n*PRICE).toLocaleString()}`;const b=document.getElementById('checkoutButton');b.disabled=!n||checkoutBusy||!configured;b.textContent=n?`Checkout $${(n*PRICE).toLocaleString()}`:'Checkout';}
+function clearSelection(){selected.clear();document.querySelectorAll('.sq.selected').forEach(s=>{s.classList.remove('selected');s.setAttribute('aria-pressed','false');});updateCart();}
+function renderBoard(){board.replaceChildren();const corner=document.createElement('div');corner.className='cell corner';board.append(corner);awayNumbers.forEach(n=>{const e=document.createElement('div');e.className='cell number';e.textContent=n;board.append(e);});for(let r=0;r<10;r++){const rh=document.createElement('div');rh.className='cell number';rh.textContent=homeNumbers[r];board.append(rh);for(let c=0;c<10;c++){const sq=document.createElement('button');sq.type='button';sq.className='cell sq';sq.dataset.row=r;sq.dataset.col=c;sq.setAttribute('aria-pressed','false');sq.setAttribute('aria-label',`Home ${homeNumbers[r]}, Away ${awayNumbers[c]}, available`);sq.addEventListener('click',()=>{if(sq.classList.contains('claimed')||!configured)return;const key=`${r}-${c}`;if(selected.has(key)){selected.delete(key);sq.classList.remove('selected');sq.setAttribute('aria-pressed','false');}else{selected.add(key);sq.classList.add('selected');sq.setAttribute('aria-pressed','true');}updateCart();});board.append(sq);}}updateCart();}
+async function refreshBoard(){if(!configured){statusEl.textContent='Setup required: add Supabase URL and publishable key to index.html';return;}if(loading||checkoutBusy)return;loading=true;try{const rows=await api('tj8u_claims?select=row_num,col_num,player_name&limit=100');const claims=new Map(rows.map(x=>[`${x.row_num}-${x.col_num}`,x.player_name]));document.querySelectorAll('.sq').forEach(sq=>{const key=`${sq.dataset.row}-${sq.dataset.col}`,name=claims.get(key);if(name!==undefined){sq.textContent=name;sq.classList.add('claimed');sq.classList.remove('selected');sq.setAttribute('aria-label',`Claimed by ${name}`);selected.delete(key);}else{sq.textContent='';sq.classList.remove('claimed');sq.classList.toggle('selected',selected.has(key));sq.setAttribute('aria-label',`Home ${homeNumbers[+sq.dataset.row]}, Away ${awayNumbers[+sq.dataset.col]}, available`);}sq.setAttribute('aria-pressed',String(selected.has(key)));});const n=claims.size;document.getElementById('sold').textContent=`${n} of 100 reserved`;document.getElementById('progress').style.width=n+'%';document.getElementById('status').textContent=n===100?'FULL':'OPEN';statusEl.textContent='Shared board synced';updateCart();}catch(e){statusEl.textContent='Sync failed: '+e.message;console.error(e);}finally{loading=false;}}
+function startCheckout(){if(!selected.size||checkoutBusy)return;document.getElementById('squareInfo').textContent=`${selected.size} squares · Total $${(selected.size*PRICE).toLocaleString()}`;document.getElementById('modal').style.display='block';document.getElementById('playerName').focus();}
+function closeModal(){if(checkoutBusy)return;document.getElementById('modal').style.display='none';}
+async function claimSquare(){const name=document.getElementById('playerName').value.trim();if(!name){alert('Enter your name');return;}if(!selected.size||checkoutBusy)return;checkoutBusy=true;updateCart();const confirmButton=document.querySelector('.dialog-actions button');confirmButton.disabled=true;const picks=[...selected].map(key=>{const [row_num,col_num]=key.split('-').map(Number);return {row_num,col_num};});try{await api('rpc/tj8u_claim_squares',{method:'POST',body:JSON.stringify({p_name:name,p_squares:picks})});const total=picks.length*PRICE;const details=picks.map(p=>`H${homeNumbers[p.row_num]}/A${awayNumbers[p.col_num]}`).join(', ');const note=encodeURIComponent(`Football Squares - ${name} - ${picks.length} squares: ${details}`);const url=`https://venmo.com/${VENMO_USER}?txn=pay&amount=${total}&note=${note}`;selected.clear();document.getElementById('playerName').value='';document.getElementById('modal').style.display='none';statusEl.textContent='Reserved. Complete payment in Venmo.';await refreshBoardAfterCheckout();const link=document.getElementById('venmoFallback');if(link)link.remove();const a=document.createElement('a');a.id='venmoFallback';a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=`Open Venmo to pay $${total}`;a.style.cssText='display:block;text-align:center;margin:12px auto;font-weight:bold;color:#9b6a00';document.querySelector('.checkout').after(a);window.open(url,'_blank');alert(`Your ${picks.length} squares are reserved on the shared board. Complete your $${total} Venmo payment. If Venmo did not open, use the payment link below checkout.`);}catch(e){alert('Could not reserve squares: '+e.message+'\nThe board will refresh. Please choose available squares again.');selected.clear();await refreshBoardAfterCheckout();}finally{checkoutBusy=false;confirmButton.disabled=false;updateCart();}}
+async function refreshBoardAfterCheckout(){checkoutBusy=false;await refreshBoard();checkoutBusy=true;}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});renderBoard();refreshBoard();setInterval(refreshBoard,5000);
+</script>
+</body></html>
